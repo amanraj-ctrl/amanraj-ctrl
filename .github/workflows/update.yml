@@ -1,0 +1,38 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["config/**", "scripts/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch public GitHub data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_data.py
+      - name: Draw and check
+        run: |
+          python3 scripts/build.py
+          python3 scripts/validate.py
+      - name: Commit if something changed
+        run: |
+          git add README.md assets data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile from GitHub data"
+          git push

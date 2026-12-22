@@ -1,0 +1,102 @@
+{
+  "username": "amanraj-ctrl",
+  "name": "Aman Raj",
+  "portrait": null,
+  "tagline": "I build the half of software nobody screenshots.",
+  "lately": ["voice agents", "RAG pipelines", "AI tools that do something useful"],
+  "about": "I like the half of software nobody screenshots: the APIs, auth, data models and deploys that decide whether a product survives real users. I build that part properly, then put a clean front end on top.",
+  "pass": [
+    ["Role", "Backend-first full-stack developer"],
+    ["Studying", "B.Tech Electronics and Computer Science, JIIT Noida, class of 2027"],
+    ["Field record", "Hackathon winner, IGDTU at Microsoft Gurugram"],
+    ["Open to", "SDE, backend and AI roles"]
+  ],
+  "strata": [
+    {
+      "name": "Interface",
+      "note": "what people see",
+      "items": [
+        ["react", "React"],
+        ["nextdotjs", "Next.js"],
+        ["tailwindcss", "Tailwind"],
+        ["framer", "Motion"]
+      ]
+    },
+    {
+      "name": "Services",
+      "note": "where requests land",
+      "items": [
+        ["nodedotjs", "Node.js"],
+        ["express", "Express"],
+        ["fastapi", "FastAPI"],
+        ["flask", "Flask"]
+      ]
+    },
+    {
+      "name": "Intelligence",
+      "note": "models and retrieval",
+      "items": [
+        ["googlegemini", "Gemini"],
+        ["langchain", "LangChain"],
+        ["pytorch", "PyTorch"],
+        ["tensorflow", "TensorFlow"],
+        ["opencv", "OpenCV"]
+      ]
+    },
+    {
+      "name": "Data",
+      "note": "what has to survive",
+      "items": [
+        ["mongodb", "MongoDB"],
+        ["postgresql", "Postgres"],
+        ["supabase", "Supabase"]
+      ]
+    },
+    {
+      "name": "Bedrock",
+      "note": "everything rests on this",
+      "items": [
+        ["typescript", "TypeScript"],
+        ["javascript", "JavaScript"],
+        ["python", "Python"],
+        ["cplusplus", "C++"],
+        ["docker", "Docker"]
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "eva",
+      "repo": "amanraj-ctrl/EVA",
+      "title": "EVA",
+      "pitch": "A private, voice-driven assistant for macOS. It runs tools on your machine and asks before it does anything sensitive.",
+      "facts": ["28 system tools", "On-device speech and OCR", "Tiered permissions"],
+      "stack": "TypeScript, Objective-C, Apple Vision",
+      "demo": null
+    }
+  ],
+  "links": [
+    ["linkedin", "LinkedIn", "https://www.linkedin.com/in/aman-raj-1a318128a/"],
+    ["portfolio", "Portfolio", "https://amancodes.vercel.app"],
+    ["github", "Repositories", "https://github.com/amanraj-ctrl?tab=repositories"],
+    ["instagram", "Instagram", "https://www.instagram.com/aman.tripathi2/"]
+  ],
+  "colors": {
+    "ink": "#EAF0FF",
+    "mute": "#9AA6CC",
+    "cyan": "#4DE8FF",
+    "blue": "#3D7DFF",
+    "violet": "#8A63FF",
+    "magenta": "#FF5CA8",
+    "depth": [
+      [0, "#0A1238"],
+      [0.1, "#081530"],
+      [0.3, "#080E22"],
+      [0.52, "#090A1A"],
+      [0.74, "#0E0A22"],
+      [0.9, "#190C33"],
+      [1, "#220D40"]
+    ]
+  },
+  "mark": ["..#..", "#.#.#", "..#..", ".#.#.", "..#.."]
+}
