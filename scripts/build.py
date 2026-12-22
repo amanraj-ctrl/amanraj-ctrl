@@ -5,7 +5,7 @@ One coral thread starts as the laptop's cable and runs through the whole page. P
 SEAMS says where the thread crosses from one panel to the next, so it never breaks.
 Colours are CSS variables. Every panel is written once per theme, because Safari ignores the theme inside an SVG image.
 """
-import base64, datetime, json, math, pathlib, random, struct, zlib
+import base64, datetime, hashlib, json, math, pathlib, random, struct, zlib
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -731,7 +731,7 @@ def sequence():
 
 
 def main():
-    seq, assets, keep = sequence(), ROOT / "assets", set()
+    seq, assets, files = sequence(), ROOT / "assets", {}
     assets.mkdir(exist_ok=True)
     for mobile, theme in ((m, t) for m in (False, True) for t in THEMES):
         came = 0
@@ -740,21 +740,22 @@ def main():
             draw(p)
             if not name.startswith(("go-", "link-", "base")):
                 came = p.out
-            f = assets / f'{name}{"-mobile" if mobile else ""}{theme}.svg'
-            f.write_text(p.svg())
-            keep.add(f.name)
+            key, svg = f'{name}{"-mobile" if mobile else ""}{theme}', p.svg()
+            # the content hash gives every change a new address, so nobody sees a cached old number
+            files[key] = f"{key}.{hashlib.sha256(svg.encode()).hexdigest()[:8]}.svg"
+            (assets / files[key]).write_text(svg)
     for f in assets.glob("*.svg"):
-        if f.name not in keep:
+        if f.name not in files.values():
             f.unlink()
-    write_readme(seq)
+    write_readme(seq, files)
 
 
-def write_readme(seq):
+def write_readme(seq, files):
     pics = ""
     for name, _, _, _, alt, link_, per in seq:
-        pic = (f'<picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/{name}-mobile-light.svg"><source media="(max-width: 600px)" srcset="assets/{name}-mobile.svg">'
-               f'<source media="(prefers-color-scheme: light)" srcset="assets/{name}-light.svg">'
-               f'<img src="assets/{name}.svg" width="{100 // per}%" align="top" alt="{escape(alt)}"></picture>')
+        pic = (f'<picture><source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/{files[name + "-mobile-light"]}"><source media="(max-width: 600px)" srcset="assets/{files[name + "-mobile"]}">'
+               f'<source media="(prefers-color-scheme: light)" srcset="assets/{files[name + "-light"]}">'
+               f'<img src="assets/{files[name]}" width="{100 // per}%" align="top" alt="{escape(alt)}"></picture>')
         pics += f'<a href="{escape(link_)}">{pic}</a>' if link_ else pic
     lines = [f'<p align="center">{pics}</p>', "", "<details>", "<summary>Read this page as plain text</summary>", "", f'**{CFG["name"]}, {CFG["role"]}.** {CFG["tagline"]}', "", CFG["statement"], ""]
     lines += [f"- **{k}:** {v}" for k, v in CFG["facts"]] + ["", "**Tools**", ""]
