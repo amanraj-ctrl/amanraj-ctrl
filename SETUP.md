@@ -8,15 +8,19 @@ Python 3.9 or newer. No packages to install.
 | `python3 scripts/build.py` | Draws `assets/*.svg` and writes `README.md` |
 | `python3 scripts/validate.py --links` | Checks the SVGs and every link |
 
-`README.md` and `assets/` are generated. Edit `config/profile.json` (words, links, projects, tools, colours) or `scripts/build.py` (drawings), then build again.
+`README.md` and `assets/` are generated. Edit `config/profile.json` (words, links, projects, tools) or `scripts/build.py` (drawings), then build again.
 
 ## Portrait
 
-The frame shows the account's GitHub avatar. While that is GitHub's default pattern, the pattern is redrawn in the page's colours. Once a photo is uploaded to GitHub, the next update shows the photo, unedited. To use a different picture, put a square JPEG or PNG of about 400 px in the repository and set `"portrait": "path/to/photo.jpg"`.
+The frame shows the account's GitHub avatar. While that is GitHub's default pattern, the pattern is embroidered in the hoop. Once a photo is uploaded to GitHub, the next update shows the photo, unedited. To use a different picture, put a square JPEG or PNG of about 400 px in the repository and set `"portrait": "path/to/photo.jpg"`.
 
 ## Projects
 
-Each project needs an `id` with a matching drawing in the `ART` table in `scripts/build.py`. The `facts` are typed by hand, so check them when a project changes.
+Each project needs an `id`, a 760 px wide screenshot at `data/shots/<id>.jpg`, and optionally a 230 px wide phone one at `data/shots/<id>-phone.jpg`. Without a screenshot, the EVA drawing is used. Set `repo` to `null` when there is no public repository. The `facts` are typed by hand, so check them when a project changes.
+
+## Contributions
+
+The page shows the number any visitor sees. To count private work too, turn on "Private contributions" in the Contribution settings menu above the graph on your profile. The next update picks it up.
 
 ## Automation
 

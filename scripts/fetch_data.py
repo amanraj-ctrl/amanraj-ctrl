@@ -48,7 +48,7 @@ def main():
         f'y{y}:contributionsCollection(from:"{y}-01-01T00:00:00Z",to:"{y}-12-31T23:59:59Z"){{{CAL}}}' for y in years), l=login)["user"]
     projects = gql("{%s}" % " ".join(
         'p%d:repository(owner:"%s",name:"%s"){pushedAt stargazerCount forkCount primaryLanguage{name}}' % (i, *p["repo"].split("/"))
-        for i, p in enumerate(CFG["projects"])))
+        for i, p in enumerate(CFG["projects"]) if p["repo"]))
 
     own = [r for r in user["repositories"]["nodes"] if not r["isFork"]]
     langs = {}
@@ -75,7 +75,7 @@ def main():
         "year": days(user["contributionsCollection"]["contributionCalendar"]),
         "projects": {p["id"]: {"pushed": projects[f"p{i}"]["pushedAt"][:10], "stars": projects[f"p{i}"]["stargazerCount"],
                                "forks": projects[f"p{i}"]["forkCount"], "language": (projects[f"p{i}"]["primaryLanguage"] or {}).get("name")}
-                     for i, p in enumerate(CFG["projects"])},
+                     for i, p in enumerate(CFG["projects"]) if p["repo"]},
     }
     (ROOT / "data/github.json").write_text(json.dumps(data, indent=1) + "\n")
     (ROOT / "data/avatar.img").write_bytes(http(user["avatarUrl"]))

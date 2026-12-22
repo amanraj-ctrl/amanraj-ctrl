@@ -1,102 +1,109 @@
 {
   "username": "amanraj-ctrl",
   "name": "Aman Raj",
+  "role": "Software Engineer",
   "portrait": null,
-  "tagline": "I build the half of software nobody screenshots.",
-  "lately": ["voice agents", "RAG pipelines", "AI tools that do something useful"],
-  "about": "I like the half of software nobody screenshots: the APIs, auth, data models and deploys that decide whether a product survives real users. I build that part properly, then put a clean front end on top.",
-  "pass": [
-    ["Role", "Backend-first full-stack developer"],
-    ["Studying", "B.Tech Electronics and Computer Science, JIIT Noida, class of 2027"],
-    ["Field record", "Hackathon winner, IGDTU at Microsoft Gurugram"],
-    ["Open to", "SDE, backend and AI roles"]
+  "mark": ["..#..", "#.#.#", "..#..", ".#.#.", "..#.."],
+  "status": "building at Polarein",
+  "tagline": "I design systems and use AI to build them faster.",
+  "roles": ["a software engineer", "a backend engineer", "an AI-native engineer", "a systems designer"],
+  "signoff": "noida · polarein · jiit ’27",
+  "tags": ["Medusa v2", "PostgreSQL", "learning AI agents", "Sentry", "learning system design", "Redis"],
+  "statement": "I work mostly on backends. I instrument first and opine second, because I like knowing why a number moved. Then I ship the fix.",
+  "facts": [
+    ["Now", "Full-stack intern at Polarein, on vareeka.com"],
+    ["Leading", "Tech Lead, CICR robotics cell at JIIT"],
+    ["Before", "Backend intern, Digiflute Media Labs"],
+    ["Studying", "B.Tech Electronics and Computer Science, JIIT, 2027"],
+    ["Won", "Innovertex 2.0. Runner-up, Hackfest 2025"]
   ],
-  "strata": [
+  "keyboard": [
+    {
+      "name": "Languages",
+      "keys": [
+        ["typescript", "TypeScript", true],
+        ["javascript", "JavaScript", true],
+        ["SQL", "SQL", true],
+        ["python", "Python", false],
+        ["cplusplus", "C++", false]
+      ]
+    },
+    {
+      "name": "Backend",
+      "keys": [
+        ["nodedotjs", "Node.js", true],
+        ["medusa", "Medusa v2", true],
+        ["zod", "Zod", true],
+        ["express", "Express", false],
+        ["hono", "Hono", false],
+        ["socketdotio", "Socket.IO", false]
+      ]
+    },
+    {
+      "name": "Data and AI",
+      "keys": [
+        ["postgresql", "PostgreSQL", true],
+        ["redis", "Redis", true],
+        ["mongodb", "MongoDB", false],
+        ["googlegemini", "Gemini", false],
+        ["pytorch", "PyTorch", false],
+        ["webrtc", "WebRTC", false]
+      ]
+    },
     {
       "name": "Interface",
-      "note": "what people see",
-      "items": [
-        ["react", "React"],
-        ["nextdotjs", "Next.js"],
-        ["tailwindcss", "Tailwind"],
-        ["framer", "Motion"]
+      "keys": [
+        ["react", "React", true],
+        ["tailwindcss", "Tailwind", true],
+        ["nextdotjs", "Next.js", false],
+        ["framer", "Motion", false],
+        ["vite", "Vite", false]
       ]
     },
     {
-      "name": "Services",
-      "note": "where requests land",
-      "items": [
-        ["nodedotjs", "Node.js"],
-        ["express", "Express"],
-        ["fastapi", "FastAPI"],
-        ["flask", "Flask"]
-      ]
-    },
-    {
-      "name": "Intelligence",
-      "note": "models and retrieval",
-      "items": [
-        ["googlegemini", "Gemini"],
-        ["langchain", "LangChain"],
-        ["pytorch", "PyTorch"],
-        ["tensorflow", "TensorFlow"],
-        ["opencv", "OpenCV"]
-      ]
-    },
-    {
-      "name": "Data",
-      "note": "what has to survive",
-      "items": [
-        ["mongodb", "MongoDB"],
-        ["postgresql", "Postgres"],
-        ["supabase", "Supabase"]
-      ]
-    },
-    {
-      "name": "Bedrock",
-      "note": "everything rests on this",
-      "items": [
-        ["typescript", "TypeScript"],
-        ["javascript", "JavaScript"],
-        ["python", "Python"],
-        ["cplusplus", "C++"],
-        ["docker", "Docker"]
+      "name": "Shipping",
+      "keys": [
+        ["git", "Git", true],
+        ["sentry", "Sentry", true],
+        ["docker", "Docker", false],
+        ["vercel", "Vercel", false],
+        ["posthog", "PostHog", false],
+        ["postman", "Postman", false]
       ]
     }
   ],
+  "goodbye": "Building something that has to hold up? Say hello.",
+  "projects_line": "Two projects from this account. Tap one to open it.",
   "projects": [
     {
       "id": "eva",
       "repo": "amanraj-ctrl/EVA",
       "title": "EVA",
-      "pitch": "A private, voice-driven assistant for macOS. It runs tools on your machine and asks before it does anything sensitive.",
+      "pitch": "A private voice assistant for macOS. It runs real tools on your machine and asks before anything sensitive.",
       "facts": ["28 system tools", "On-device speech and OCR", "Tiered permissions"],
       "stack": "TypeScript, Objective-C, Apple Vision",
-      "demo": null
+      "links": [
+        ["Read the code", "https://github.com/amanraj-ctrl/EVA"],
+        ["Read the docs", "https://github.com/amanraj-ctrl/EVA#readme"]
+      ]
+    },
+    {
+      "id": "portfolio",
+      "repo": null,
+      "title": "My portfolio",
+      "pitch": "One scroll opens a laptop, throws tags around on real strings and prints live GitHub activity.",
+      "facts": ["Laptop in CSS 3D", "Rope physics", "Light and dark"],
+      "stack": "Next.js, React, TypeScript, Tailwind, Motion",
+      "links": [
+        ["Open the site", "https://site-deploy-nine-cyan.vercel.app"],
+        ["See the résumé", "https://site-deploy-nine-cyan.vercel.app/Aman_Raj_Resume.pdf"]
+      ]
     }
   ],
   "links": [
-    ["linkedin", "LinkedIn", "https://www.linkedin.com/in/aman-raj-1a318128a/"],
-    ["portfolio", "Portfolio", "https://amancodes.vercel.app"],
-    ["github", "Repositories", "https://github.com/amanraj-ctrl?tab=repositories"],
-    ["instagram", "Instagram", "https://www.instagram.com/aman.tripathi2/"]
-  ],
-  "colors": {
-    "ink": "#EAF0FF",
-    "mute": "#9AA6CC",
-    "cyan": "#4DE8FF",
-    "blue": "#3D7DFF",
-    "violet": "#8A63FF",
-    "magenta": "#FF5CA8",
-    "depth": [
-      [0, "#0A1238"],
-      [0.1, "#081530"],
-      [0.3, "#080E22"],
-      [0.52, "#090A1A"],
-      [0.74, "#0E0A22"],
-      [0.9, "#190C33"],
-      [1, "#220D40"]
-    ]
-  },
-  "mark": ["..#..", "#.#.#", "..#..", ".#.#.", "..#.."]
+    ["Portfolio", "https://site-deploy-nine-cyan.vercel.app"],
+    ["LinkedIn", "https://www.linkedin.com/in/aman-raj-1a318128a/"],
+    ["Résumé", "https://site-deploy-nine-cyan.vercel.app/Aman_Raj_Resume.pdf"],
+    ["GitHub", "https://github.com/amanraj-ctrl?tab=repositories"]
+  ]
 }
